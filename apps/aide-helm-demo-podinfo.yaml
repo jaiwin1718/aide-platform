@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: aide-helm-demo-podinfo
+  namespace: argocd
+  labels:
+    aide.dev/managed: 'true'
+spec:
+  project: default
+  source:
+    repoURL: https://stefanprodan.github.io/podinfo
+    chart: podinfo
+    targetRevision: 6.9.4
+    helm:
+      releaseName: podinfo
+      valuesObject:
+        replicaCount: 1
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: aide-helm-demo
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
