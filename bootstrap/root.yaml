@@ -1,0 +1,20 @@
+# Apply once on the cluster:  kubectl apply -f bootstrap/root.yaml
+# After that Argo CD reads apps/ in this repository, so every new file there is deployed after its merge.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: aide-platform
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/jaiwin1718/aide-platform
+    targetRevision: main
+    path: apps
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: false   # deleting a file here never deletes an application by surprise
+      selfHeal: true
