@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: monitor-aide-helm-demo-podinfo
+  namespace: argocd
+  labels:
+    aide.dev/managed: 'true'
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/jaiwin1718/aide-platform
+    targetRevision: main
+    path: monitoring/aide-helm-demo/podinfo
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: aide-helm-demo
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
